@@ -1,35 +1,79 @@
-# Sales-Prediction
-Avanced Sales prediction 
-Sales Prediction Project
+# Sales Prediction Dashboard
 
-Predict future sales using historical data with machine learning and interactive visualization.
+A small machine-learning dashboard that explores a sales dataset, fits a Random Forest regression model, and provides interactive sales predictions from user-entered feature values.
 
-🔹 Description
+## Features
 
-This project analyzes historical sales data to forecast future sales, helping businesses make smarter inventory, marketing, and financial decisions. Built in Python using Jupyter Notebook, it combines data preprocessing, visualization, and machine learning models for accurate predictions.
+- Load and preview the included sales CSV dataset.
+- Detect numeric columns and use the final numeric column as the prediction target.
+- Fit a `RandomForestRegressor` model.
+- Inspect a correlation heatmap for numeric variables.
+- Explore feature-versus-target relationships.
+- Enter feature values and view a model prediction.
 
-🔹 Features
+## Technology
 
-Load and clean sales data from CSV files.
+- Python
+- Streamlit
+- Pandas
+- scikit-learn
+- Matplotlib
+- Seaborn
 
-Explore trends, seasonality, and patterns using visualizations.
+## Repository structure
 
-Predict future sales with regression and machine learning models.
+```text
+Sales-Prediction/
+├── SALES_PREDICTION/
+│   ├── app.py
+│   ├── sales.csv
+│   └── screenshots/
+└── README.md
+```
 
-Evaluate model performance using RMSE, MAE, and R².
+## Run locally
 
-Optional interactive dashboard to compare actual vs predicted sales.
+Python 3.10+ is recommended.
 
-Flexible: works with any CSV dataset of similar structure.
+```bash
+git clone https://github.com/biswajitpatgiri41-rgb/Sales-Prediction.git
+cd Sales-Prediction
+python -m venv .venv
+```
 
-🔹 Technologies
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install streamlit pandas scikit-learn matplotlib seaborn
+streamlit run SALES_PREDICTION/app.py
+```
 
-Python: pandas, numpy, matplotlib, seaborn, scikit-learn
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+python -m pip install streamlit pandas scikit-learn matplotlib seaborn
+streamlit run SALES_PREDICTION/app.py
+```
 
-Jupyter Notebook
+## Important modelling notes
 
-Optional: Streamlit for interactive dashboards
+This repository is an educational prototype. The current app fits the model on the loaded dataset and does not yet include a train/test split, cross-validation, hyperparameter tuning, or an independent evaluation report. Predictions should therefore be treated as demonstrations, not validated business forecasts.
 
-🔹 Use Case
+The app currently infers the target as the last numeric column and uses the other numeric columns as features. Review the dataset schema before using a different CSV.
 
-Ideal for businesses to forecast sales, optimize inventory, reduce waste, and plan marketing strategies effectively.
+## Roadmap
+
+- Add an explicit target-column selector.
+- Add train/test split and cross-validation.
+- Report MAE, RMSE, and R² on held-out data.
+- Compare a baseline model with Random Forest.
+- Add feature validation and prediction-range checks.
+- Document dataset provenance and units.
+
+## Contributing
+
+Bug reports and focused improvements are welcome. Include the dataset schema and reproducible steps when reporting issues.
+
+## License
+
+No license is currently declared. All rights remain with the repository owner unless a license is added.
